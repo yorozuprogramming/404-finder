@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 Finder - 何を探しても見つからない検索エンジン</title>
+  <meta name="description" content="世界で最も役に立たない検索エンジン。何を検索しても404エラーが返ってきます。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Browser Chrome -->
+  <div class="browser-window">
+    <!-- Title Bar -->
+    <div class="title-bar">
+      <div class="window-controls">
+        <span class="dot dot-close"></span>
+        <span class="dot dot-minimize"></span>
+        <span class="dot dot-maximize"></span>
+      </div>
+      <div class="tab-bar">
+        <div class="tab active">
+          <span class="tab-icon">🔍</span>
+          <span class="tab-title" id="tabTitle">404 Finder</span>
+          <span class="tab-close">×</span>
+        </div>
+        <div class="tab-add">+</div>
+      </div>
+    </div>
+
+    <!-- Address Bar -->
+    <div class="address-bar">
+      <div class="nav-buttons">
+        <button class="nav-btn" id="backBtn" disabled>←</button>
+        <button class="nav-btn" id="forwardBtn" disabled>→</button>
+        <button class="nav-btn" id="refreshBtn">⟳</button>
+      </div>
+      <div class="url-bar">
+        <span class="lock-icon" id="lockIcon">🔒</span>
+        <form id="searchForm" class="url-form">
+          <input type="text" id="searchInput" class="url-input" placeholder="URLを入力するか、検索してください..." autocomplete="off">
+        </form>
+      </div>
+      <button class="nav-btn bookmark-btn">☆</button>
+    </div>
+
+    <!-- Loading Bar -->
+    <div class="loading-bar" id="loadingBar">
+      <div class="loading-progress" id="loadingProgress"></div>
+    </div>
+
+    <!-- Content Area -->
+    <div class="content-area" id="contentArea">
+      <!-- Welcome Screen -->
+      <div class="welcome-screen" id="welcomeScreen">
+        <div class="welcome-logo">
+          <span class="logo-4">4</span>
+          <span class="logo-0">0</span>
+          <span class="logo-4">4</span>
+          <span class="logo-space">&nbsp;</span>
+          <span class="logo-text">Finder</span>
+        </div>
+        <p class="welcome-subtitle">世界で最も役に立たない検索エンジン</p>
+        <p class="welcome-hint">何でも検索してみてください。きっと見つかりません。</p>
+        <div class="welcome-stats">
+          <div class="stat">
+            <span class="stat-number" id="searchCount">0</span>
+            <span class="stat-label">検索回数</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" id="failCount">0</span>
+            <span class="stat-label">失敗回数</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number">0%</span>
+            <span class="stat-label">成功率</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 404 Display Area (hidden by default) -->
+      <div class="error-display" id="errorDisplay" style="display: none;"></div>
+    </div>
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <span id="statusText">準備完了</span>
+      <span id="statusRight">404 Finder v4.0.4</span>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
